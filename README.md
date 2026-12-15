@@ -1,22 +1,24 @@
-# CM2604 Telco Customer Churn
+# Telco Customer Churn Prediction
 
-This project uses customer account and service information to predict whether a customer will leave their telecom provider. The first step checks the CSV and summarises the target variable, `Churn`.
+This CM2604 Machine Learning coursework project predicts whether a telecom customer will leave their provider. The analysis uses the [IBM Telco Customer Churn dataset](https://www.kaggle.com/datasets/blastchar/telco-customer-churn), which contains 7,043 customer records.
 
-## Run the dataset check
+## How to run
 
-1. Download and extract `WA_Fn-UseC_-Telco-Customer-Churn.csv` from the [Telco Customer Churn dataset](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) specified in the coursework brief.
-2. Create a `data` folder in the project and put the CSV there.
-3. Run these commands from the project folder using Python 3.13.
+1. Open [CM2604_Telco_Churn.ipynb](CM2604_Telco_Churn.ipynb) in Jupyter or VS Code.
+2. Install the packages in the Python environment you use for the notebook.
 
-   ```powershell
-   python -m pip install -r requirements.txt
-   python inspect_dataset.py
+   ```bash
+   python -m pip install pandas matplotlib scikit-learn ipykernel
    ```
 
-   You can also pass a path to a CSV stored elsewhere.
+3. Select that Python environment as your kernel and choose **Run All**. The notebook downloads the IBM dataset if no local CSV is present. To run offline, put `WA_Fn-UseC_-Telco-Customer-Churn.csv` beside the notebook or set `CSV_PATH` in the first code cell.
 
-   ```powershell
-   python inspect_dataset.py "C:\path\to\Telco-Customer-Churn.csv"
-   ```
+## What the notebook covers
 
-The script reports the dataset size, exact duplicate rows, repeated customer IDs, columns with missing values, and the number and percentage of customers in each churn class. It leaves the original CSV untouched.
+- **Task 1 | Explore the data.** Check missing values and duplicates, then plot how churn varies by contract type, tenure and monthly charges.
+- **Task 2 | Train and compare models.** Clean the data, encode categories, scale features where needed and check whether an engineered service count helps. Compare baseline and tuned versions of K-Nearest Neighbours (KNN), Logistic Regression and Random Forest. Tuning uses five-fold stratified cross-validation, and all models are evaluated on the same held-out test set.
+- **Task 3 | Consider AI ethics.** Compare error rates across customer groups and discuss how to monitor the model after deployment.
+
+## Main result
+
+Tuned Logistic Regression had the highest test F1 score (**0.613**) and detected **78.3%** of the customers who churned. It caught more churners than baseline Logistic Regression and also flagged more customers who stayed. The notebook includes the full comparison, ROC curves and a confusion matrix.
